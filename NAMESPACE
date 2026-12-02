@@ -40,12 +40,16 @@ import(dplyr)
 importClassesFrom(DBI,DBIConnection)
 importClassesFrom(DBI,DBIObject)
 importClassesFrom(RSQLite,SQLiteConnection)
-importFrom(SqlRender,loadRenderTranslateSql)
-importFrom(SqlRender,render)
-importFrom(SqlRender,translate)
+importFrom(SqlRender,
+  loadRenderTranslateSql,
+  render,
+  translate
+)
 importFrom(methods,is)
 importFrom(rlang,.data)
-importFrom(stats,aggregate)
-importFrom(stats,quantile)
-importFrom(stats,sd)
+importFrom(stats,
+  aggregate,
+  quantile,
+  sd
+)
 importFrom(utils,read.csv)

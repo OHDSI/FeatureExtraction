@@ -1,3 +1,15 @@
+FeatureExtraction 3.15.0
+=======================
+
+Bugfixes:
+
+- Fix query in valueAsConcept features code (#337)
+
+Other:
+
+- Bump json library version (#341)
+- Update test example (#343)
+
 FeatureExtraction 3.14.0
 =======================
 
