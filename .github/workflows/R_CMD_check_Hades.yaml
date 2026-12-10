@@ -142,6 +142,8 @@ jobs:
       
       - name: Test coverage
         if: runner.os == 'macOS'
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: covr::codecov()
         shell: Rscript {0}
 

@@ -21,6 +21,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Ger Inberg \email{g.inberg@erasmusmc.nl}
   \item Martijn Schuemie \email{schuemie@ohdsi.org}
   \item Marc Suchard
   \item Patrick Ryan

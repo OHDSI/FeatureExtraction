@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">FeatureExtraction</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.14.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.15.0</span>
       </span>
     </div>
 
@@ -54,7 +54,7 @@
   <a href="../news/index.html">Changelog</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/FeatureExtraction/" class="external-link">
@@ -256,10 +256,40 @@ function directly but rather use the <code><a href="getDbCovariateData.html">get
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4  2694</span>
 <span class="r-in"><span><span class="va">connection</span> <span class="op">&lt;-</span> <span class="fu">DatabaseConnector</span><span class="fu">::</span><span class="fu"><a href="https://ohdsi.github.io/DatabaseConnector/reference/connect.html" class="external-link">connect</a></span><span class="op">(</span><span class="va">connectionDetails</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Connecting using SQLite driver</span>
+<span class="r-in"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="st">"</span></span></span>
+<span class="r-in"><span><span class="st">SELECT cohort_definition_id,</span></span></span>
+<span class="r-in"><span><span class="st">  subject_id,</span></span></span>
+<span class="r-in"><span><span class="st">  cohort_start_date,</span></span></span>
+<span class="r-in"><span><span class="st">  1 AS attribute_definition_id,</span></span></span>
+<span class="r-in"><span><span class="st">  1.0 AS value_as_number</span></span></span>
+<span class="r-in"><span><span class="st">INTO @schema.@cohort_attribute_table</span></span></span>
+<span class="r-in"><span><span class="st">FROM @schema.cohort</span></span></span>
+<span class="r-in"><span><span class="st">WHERE cohort_definition_id = 1;</span></span></span>
+<span class="r-in"><span><span class="st"></span></span></span>
+<span class="r-in"><span><span class="st">SELECT 1 AS attribute_definition_id,</span></span></span>
+<span class="r-in"><span><span class="st">  'Example cohort attribute' AS attribute_name</span></span></span>
+<span class="r-in"><span><span class="st">INTO @schema.@attribute_definition_table;</span></span></span>
+<span class="r-in"><span><span class="st">"</span></span></span>
+<span class="r-in"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="fu">SqlRender</span><span class="fu">::</span><span class="fu"><a href="https://ohdsi.github.io/SqlRender/reference/render.html" class="external-link">render</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">sql</span>,</span></span>
+<span class="r-in"><span>  schema <span class="op">=</span> <span class="st">"main"</span>,</span></span>
+<span class="r-in"><span>  cohort_attribute_table <span class="op">=</span> <span class="st">"example_cohort_attribute"</span>,</span></span>
+<span class="r-in"><span>  attribute_definition_table <span class="op">=</span> <span class="st">"example_attribute_definition"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">sql</span> <span class="op">&lt;-</span> <span class="fu">SqlRender</span><span class="fu">::</span><span class="fu"><a href="https://ohdsi.github.io/SqlRender/reference/translate.html" class="external-link">translate</a></span><span class="op">(</span><span class="va">sql</span>, targetDialect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">connection</span>, <span class="st">"dbms"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">DatabaseConnector</span><span class="fu">::</span><span class="fu"><a href="https://ohdsi.github.io/DatabaseConnector/reference/executeSql.html" class="external-link">executeSql</a></span><span class="op">(</span><span class="va">connection</span>, <span class="va">sql</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |===================================                                   |  50%
+  |                                                                            
+  |======================================================================| 100%</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Executing SQL took 0.00253 secs</span>
 <span class="r-in"><span><span class="va">covariateSettings</span> <span class="op">&lt;-</span> <span class="fu"><a href="createCohortAttrCovariateSettings.html">createCohortAttrCovariateSettings</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  attrDatabaseSchema <span class="op">=</span> <span class="st">"main"</span>,</span></span>
-<span class="r-in"><span>  cohortAttrTable <span class="op">=</span> <span class="st">"cohort_attribute"</span>,</span></span>
-<span class="r-in"><span>  attrDefinitionTable <span class="op">=</span> <span class="st">"attribute_definition"</span>,</span></span>
+<span class="r-in"><span>  cohortAttrTable <span class="op">=</span> <span class="st">"example_cohort_attribute"</span>,</span></span>
+<span class="r-in"><span>  attrDefinitionTable <span class="op">=</span> <span class="st">"example_attribute_definition"</span>,</span></span>
 <span class="r-in"><span>  includeAttrIds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  isBinary <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>  missingMeansZero <span class="op">=</span> <span class="cn">FALSE</span></span></span>
@@ -277,8 +307,8 @@ function directly but rather use the <code><a href="getDbCovariateData.html">get
 <span class="r-in"><span>  aggregated <span class="op">=</span> <span class="cn">FALSE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Constructing covariates from cohort attributes table</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Inserting data took 0.00709 secs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Loading took 0.0287 secs</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Inserting data took 0.00588 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Loading took 0.03 secs</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
