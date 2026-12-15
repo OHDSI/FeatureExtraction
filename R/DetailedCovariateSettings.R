@@ -204,6 +204,7 @@ convertPrespecSettingsToDetailedSettings <- function(covariateSettings) {
   rJava::J("org.ohdsi.featureExtraction.FeatureExtraction")$init(system.file("", package = "FeatureExtraction"))
   newJson <- rJava::J("org.ohdsi.featureExtraction.FeatureExtraction")$convertSettingsPrespecToDetails(json)
   detailedCovariateSettings <- .fromJson(newJson)
+  .checkIncludedCovariateIds(covariateSettings$includedCovariateIds, sapply(detailedCovariateSettings$analyses, function(analysis) analysis$analysisId))
   attr(detailedCovariateSettings, "fun") <- "getDbDefaultCovariateData"
   class(detailedCovariateSettings) <- "covariateSettings"
   return(detailedCovariateSettings)
@@ -254,6 +255,7 @@ createDefaultCovariateSettings <- function(includedCovariateConceptIds = c(),
   }
   attr(covariateSettings, "fun") <- "getDbDefaultCovariateData"
   class(covariateSettings) <- "covariateSettings"
+  convertPrespecSettingsToDetailedSettings(covariateSettings)
   return(covariateSettings)
 }
 
@@ -302,5 +304,6 @@ createDefaultTemporalCovariateSettings <- function(includedCovariateConceptIds =
   }
   attr(covariateSettings, "fun") <- "getDbDefaultCovariateData"
   class(covariateSettings) <- "covariateSettings"
+  convertPrespecSettingsToDetailedSettings(covariateSettings)
   return(covariateSettings)
 }

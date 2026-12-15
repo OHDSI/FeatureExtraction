@@ -60,3 +60,17 @@ test_that("test createDefaultTemporalCovariateSettings", {
   settings <- createDefaultTemporalCovariateSettings()
   expect_s3_class(settings, "covariateSettings")
 })
+
+test_that("test includedCovariateIds referring to unspecified analyses throw an error", {
+  expect_error(
+    createDefaultCovariateSettings(includedCovariateIds = c(1002)),
+    "not specified in the covariate settings"
+  )
+  settings <- createCovariateSettings(useDemographicsGender = TRUE, includedCovariateIds = c(1002))
+  expect_error(
+    convertPrespecSettingsToDetailedSettings(settings),
+    "not specified in the covariate settings"
+  )
+  expect_no_error(settings <- createDefaultCovariateSettings(includedCovariateIds = c(8507001)))
+  expect_s3_class(settings, "covariateSettings")
+})
