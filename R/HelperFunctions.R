@@ -140,3 +140,12 @@ filterByCohortDefinitionId <- function(covariateData,
     checkmate::assertTRUE(all(covariateId == round(covariateId)), .var.name = message, add = add)
   }
 }
+
+.checkIncludedCovariateIds <- function(includedCovariateIds, analysisIds) {
+  if (length(includedCovariateIds) == 0) return(invisible(NULL))
+  missing <- includedCovariateIds[!(includedCovariateIds %% 1000 %in% analysisIds)]
+  if (length(missing) > 0) {
+    stop(sprintf("includedCovariateIds %s refer to analysis ID(s) %s, which are not specified in the covariate settings. Please enable the corresponding analysis or remove these covariate IDs.", paste(missing, collapse = ", "), paste(unique(missing %% 1000), collapse = ", ")))
+  }
+  invisible(NULL)
+}

@@ -1,3 +1,10 @@
+FeatureExtraction (in development)
+==================================
+
+Bugfixes:
+
+- Throw meaningful error when `includedCovariateIds` refer to analyses that are not specified in the covariate settings (#81)
+
 FeatureExtraction 3.15.0
 =======================
 
