@@ -7,6 +7,7 @@ Bugfixes:
 
 Other:
 
+- Documented conventions for choosing custom covariate and analysis IDs in the custom covariate builder vignette (#314)
 - Bump json library version (#341)
 - Update test example (#343)
 

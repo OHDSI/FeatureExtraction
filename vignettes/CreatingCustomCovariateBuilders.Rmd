@@ -95,6 +95,22 @@ The function must return an object of type `CovariateData`, which is an Andromed
 
 Additionally, the object should have an attribute called `metaData`, which is a (potentially empty) list of objects with information on how the `CovariateData` object was constructed.
 
+## Choosing covariate and analysis IDs
+
+Every `covariateId` must be unique across all covariate builders that are combined in a single call to `getDbCovariateData()`. If two builders generate the same `covariateId`, the covariates cannot be told apart downstream, and the resulting `covariateRef` will contain conflicting descriptions of that ID. There is currently no check that warns about such collisions, so choosing non-overlapping IDs is the responsibility of the person writing the custom builder.
+
+The pre-specified analyses in this package use `analysisId`s between 1 and 926 (see `inst/csv/PrespecAnalyses.csv` for the current list), and the cohort-based covariate examples use `analysisId` 999. For concept-based covariates, the default builders construct the `covariateId` as `conceptId * 1000 + analysisId`; score covariates without a concept use `1000 + analysisId`. In other words, the last three digits of a default `covariateId` encode its `analysisId`.
+
+This leads to the following convention for custom covariate builders:
+
+1. Choose an `analysisId` below 1000 that is not used by any pre-specified analysis and not used by any other builder you plan to combine it with. Avoid 999 if you also use cohort-based covariates. Document the chosen `analysisId` in your study code, since there is no central registry of custom analysis IDs.
+2. Construct each `covariateId` as `<local ID> * 1000 + analysisId`, where `<local ID>` is the concept ID for concept-based covariates, or a sequence number (starting at 1) for covariates without a concept. Because the `analysisId` is unique, these `covariateId`s cannot collide with default or cohort-based covariates, regardless of the concept or cohort IDs involved.
+3. Use the same `analysisId` in `covariateRef` and `analysisRef`, and make sure `covariateRef` contains exactly one row per `covariateId`.
+
+Small integers such as 1 should not be used as custom `covariateId`s or `analysisId`s: `analysisId` 1, for example, is already used by the demographics gender analysis. Negative IDs are also not an established convention in this package, and downstream code may assume that the last three digits of a `covariateId` encode its `analysisId`, so the scheme above is preferred.
+
+In the example below we use `analysisId` 950, which is not used by any pre-specified analysis at the time of writing, giving the single length-of-observation covariate `covariateId` 1950 (`1 * 1000 + 950`).
+
 ## Example function
 
 ```{r eval=FALSE}
@@ -124,7 +140,7 @@ getDbLooCovariateData <- function(connection,
 
   # Some SQL to construct the covariate:
   sql <- paste(
-    "SELECT @row_id_field AS row_id, 1 AS covariate_id,",
+    "SELECT @row_id_field AS row_id, 1950 AS covariate_id,",
     "DATEDIFF(DAY, observation_period_start_date, cohort_start_date)",
     "AS covariate_value",
     "FROM @cohort_table c",
@@ -147,15 +163,15 @@ getDbLooCovariateData <- function(connection,
 
   # Construct covariate reference:
   covariateRef <- data.frame(
-    covariateId = 1,
+    covariateId = 1950,
     covariateName = "Length of observation",
-    analysisId = 1,
+    analysisId = 950,
     conceptId = 0
   )
 
   # Construct analysis reference:
   analysisRef <- data.frame(
-    analysisId = 1,
+    analysisId = 950,
     analysisName = "Length of observation",
     domainId = "Demographics",
     startDay = 0,
